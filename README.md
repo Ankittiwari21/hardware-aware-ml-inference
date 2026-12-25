@@ -1,0 +1,48 @@
+# Hardware-Aware ML Inference Engine
+
+## Overview
+
+A learning project focused on implementing and optimizing
+neural network inference using Python, C++ and OpenCL.
+
+## Objectives
+
+- Implement matrix multiplication from scratch.
+- Optimize CPU computations using cache-aware techniques.
+- Train a neural network using PyTorch.
+- Implement GPU computations using OpenCL.
+- Compare inference latency, throughput and accuracy.
+
+## Technology Stack
+
+- Python
+- C++
+- NumPy
+- PyTorch (planned)
+- OpenCL (planned)
+- Git
+
+## Development Environment
+
+- OS: Windows
+- CPU: AMD Ryzen
+- GPU: NVIDIA RTX 3050 (4 GB)
+- IDE: VS Code
+- Python: 3.11.9
+
+## Project Progress
+
+- [x] Development environment setup
+- [x] Project structure
+- [x] Virtual environment and dependencies
+- [ ] Python matrix multiplication
+- [ ] C++ matrix multiplication
+- [ ] CPU cache optimization
+- [ ] Neural network training
+- [ ] Custom inference engine
+- [ ] OpenCL GPU implementation
+- [ ] Performance benchmarking
+
+## Project Status
+
+Under active development.
