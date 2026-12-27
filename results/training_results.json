@@ -1,0 +1,12 @@
+{
+    "framework": "PyTorch",
+    "architecture": [
+        64,
+        128,
+        10
+    ],
+    "epochs": 50,
+    "training_samples": 1437,
+    "test_samples": 360,
+    "test_accuracy": 0.9833333333333333
+}
