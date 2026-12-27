@@ -47,6 +47,22 @@ neural network inference using Python, C++ and OpenCL.
 - [ ] OpenCL GPU implementation
 - [ ] Performance benchmarking
 
+## CPU Performance Benchmark
+
+Benchmarks executed on AMD Ryzen using single-threaded
+implementations and median execution time over five runs.
+
+| Matrix Size | Naive C++ (ms) | Optimized C++ (ms) | NumPy (ms) | Speedup |
+| ----------- | -------------: | -----------------: | ---------: | ------: |
+| 64x64       |         0.2065 |             0.0921 |     0.0088 |   2.24x |
+| 128x128     |         2.6333 |             1.2416 |     0.0577 |   2.12x |
+| 256x256     |        23.1057 |             8.5850 |     0.5889 |   2.69x |
+| 512x512     |       327.3154 |            52.2708 |     2.7759 |   6.26x |
+
+Achieved up to 6.26x speedup through cache-aware
+loop reordering while maintaining numerical agreement
+with NumPy.
+
 ## Project Status
 
 Under active development.
