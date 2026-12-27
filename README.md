@@ -35,7 +35,7 @@ neural network inference using Python, C++ and OpenCL.
 - [x] Development environment setup
 - [x] Project structure
 - [x] Virtual environment and dependencies
-- [ ] Python matrix multiplication
+- [x] Python matrix multiplication
 - [ ] C++ matrix multiplication
 - [ ] CPU cache optimization
 - [ ] Neural network training
