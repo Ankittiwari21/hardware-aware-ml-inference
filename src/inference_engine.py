@@ -1,4 +1,5 @@
 
+
 import numpy as np
 
 from pathlib import Path
@@ -17,31 +18,65 @@ class InferenceEngine:
             self.W2 = weights["W2"]
             self.b2 = weights["b2"]
 
+        # Store initialized GPU backends.
+        self.gpu_backends = {}
+
     def matmul(self, A, B, backend):
 
         if backend == "numpy":
+
             return np.matmul(A, B)
 
         elif backend == "cpp_naive":
+
             return matmul_cpp(A, B)
 
         elif backend == "cpp_optimized":
+
             return matmul_cpp(
                 A, B, optimized=True
             )
 
+        elif backend in [
+            "opencl_nvidia",
+            "opencl_amd"
+        ]:
+
+            # Import only when GPU inference is requested.
+            from src.gpu_backend import GPUBackend
+
+            if backend not in self.gpu_backends:
+
+                device = (
+                    "NVIDIA"
+                    if backend == "opencl_nvidia"
+                    else "AMD"
+                )
+
+                self.gpu_backends[backend] = (
+                    GPUBackend(device)
+                )
+
+            return self.gpu_backends[
+                backend
+            ].matmul(A, B)
+
         else:
+
             raise ValueError(
                 f"Unknown backend: {backend}"
             )
 
-    def forward(self, X, backend="cpp_optimized"):
+    def forward(
+        self, X, backend="cpp_optimized"
+    ):
 
         X = np.ascontiguousarray(
             X, dtype=np.float32
         )
 
         if X.ndim != 2 or X.shape[1] != 64:
+
             raise ValueError(
                 "Input must have shape (batch_size, 64)"
             )
@@ -61,7 +96,9 @@ class InferenceEngine:
 
         return Z2
 
-    def predict(self, X, backend="cpp_optimized"):
+    def predict(
+        self, X, backend="cpp_optimized"
+    ):
 
         logits = self.forward(X, backend)
 
@@ -86,7 +123,6 @@ if __name__ == "__main__":
         X_test = data["X_test"]
         y_test = data["y_test"]
 
-    # Load PyTorch reference model for validation.
     model = DigitClassifier()
 
     model.load_state_dict(
@@ -112,10 +148,12 @@ if __name__ == "__main__":
     backends = [
         "numpy",
         "cpp_naive",
-        "cpp_optimized"
+        "cpp_optimized",
+        "opencl_nvidia",
+        "opencl_amd"
     ]
 
-    print("\nCUSTOM NEURAL NETWORK INFERENCE\n")
+    print("\nMULTI-BACKEND NEURAL NETWORK INFERENCE\n")
 
     for backend in backends:
 
@@ -151,8 +189,11 @@ if __name__ == "__main__":
             reference_predictions
         )
 
-        print(f"Backend: {backend}")
+        print(f"\nBackend: {backend}")
         print(f"Accuracy: {accuracy:.2f}%")
         print(f"PyTorch agreement: {agreement:.2f}%")
         print(f"Maximum numerical error: {max_error:.8f}")
-        print("Correctness test: PASSED\n")
+        print("Correctness test: PASSED")
+
+    print("\nAll inference backends passed!")
+
