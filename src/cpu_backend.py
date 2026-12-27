@@ -4,7 +4,7 @@ import numpy as np
 from pathlib import Path
 
 # Locate and load the DLL.
-dll_path = Path("src\matmul64.dll").resolve().parent / "matmul64.dll"
+dll_path = Path(__file__).resolve().parent / "matmul64.dll"
 lib = ctypes.CDLL(str(dll_path))
 
 # Define a contiguous 2D float32 array argument.
@@ -26,9 +26,11 @@ lib.matmul_cpu.argtypes = [
 
 # The C++ function returns void.
 lib.matmul_cpu.restype = None
+lib.matmul_cpu_optimized.argtypes = lib.matmul_cpu.argtypes
+lib.matmul_cpu_optimized.restype = None
 
 
-def matmul_cpp(A, B):
+def matmul_cpp(A, B, optimized=False):
 
     # Convert inputs to contiguous float32 arrays.
     A = np.ascontiguousarray(A, dtype=np.float32)
@@ -55,7 +57,10 @@ def matmul_cpp(A, B):
 
     # Call the compiled C++ function.
     # Uncomment after completing the TODOs.
-    lib.matmul_cpu(A, B, C, M, K, N)
+    if optimized==True:
+       lib.matmul_cpu_optimized(A, B, C, M, K, N)
+    else:   
+        lib.matmul_cpu(A, B, C, M, K, N)
 
     # TODO 4: Return C.
     return C
@@ -66,14 +71,22 @@ if __name__ == "__main__":
     A = [[1, 2, 3], [4, 5, 6]]
     B = [[7, 8], [9, 10], [11, 12]]
 
-    result = matmul_cpp(A, B)
+    naive_result = matmul_cpp(A, B)
 
-    print("C++ result:")
-    print(result)
+    optimized_result = matmul_cpp(A, B, optimized=True)
+
+    reference = np.matmul(A, B)
+
+    print("Naive C++ result:")
+    print(naive_result)
+
+    print("Optimized C++ result:")
+    print(optimized_result)
 
     print("NumPy reference:")
-    print(np.matmul(A, B))
+    print(reference)
 
-    np.testing.assert_allclose(result, np.matmul(A, B))
+    np.testing.assert_allclose(naive_result, reference)
+    np.testing.assert_allclose(optimized_result, reference)
 
-    print("Test passed!")
+    print("All tests passed!")

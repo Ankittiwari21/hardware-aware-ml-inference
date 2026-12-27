@@ -36,4 +36,36 @@ extern "C" {
     }
 } 
 
+__declspec(dllexport)
+void matmul_cpu_optimized(
+    const float* A,
+    const float* B,
+    float* C,
+    int M,
+    int K,
+    int N
+) {
+    // Input: A (M x K), B (K x N)
+    // Output: C (M x N)
+
+    
+    for (int i = 0; i < M * N; i++) {
+              C[i] = 0.0f;
+}
+
+   
+    // i -> j -> k to i -> k -> j.
+    for (int i = 0; i < M; i++) {            // row of A
+        for (int k = 0; k < K; k++) {        // shared size
+            float a = A[i * K + k];          // same for every j
+            for (int j = 0; j < N; j++) {    // column of B
+                C[i * N + j] += a * B[k * N + j];
+            }
+        }
+    }
+
+    
+}
+
+
 }
