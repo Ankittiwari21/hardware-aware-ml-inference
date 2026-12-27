@@ -42,8 +42,10 @@ neural network inference using Python, C++ and OpenCL.
 - [x] Numerical correctness verification against NumPy
 - [x] Cache-aware matrix multiplication (i-k-j)
 - [x] CPU cache optimization
-- [ ] Neural network training
-- [ ] Custom inference engine
+- [x] CPU performance benchmarking
+- [x] Neural network training
+- [x] Export trained model weights
+- [x] Custom multi-backend neural network inference
 - [ ] OpenCL GPU implementation
 - [ ] Performance benchmarking
 
@@ -62,6 +64,28 @@ implementations and median execution time over five runs.
 Achieved up to 6.26x speedup through cache-aware
 loop reordering while maintaining numerical agreement
 with NumPy.
+
+## Neural Network Inference Results
+
+Architecture: 64 → 128 → 10
+Dataset: Scikit-learn Handwritten Digits
+Training framework: PyTorch
+Training samples: 1437
+Test samples: 360
+Epochs: 50
+
+| Backend       | Accuracy | PyTorch Agreement |
+| ------------- | -------: | ----------------: |
+| PyTorch       |   98.33% |         Reference |
+| NumPy         |   98.33% |              100% |
+| Naive C++     |   98.33% |              100% |
+| Optimized C++ |   98.33% |              100% |
+
+Maximum absolute numerical error: 0.00000954.
+
+The custom inference engine executes neural network
+matrix operations through native C++ implementations,
+without requiring PyTorch for inference.
 
 ## Project Status
 
