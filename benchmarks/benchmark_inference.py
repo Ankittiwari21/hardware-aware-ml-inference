@@ -58,12 +58,14 @@ def benchmark():
     backends = [
         "numpy",
         "cpp_naive",
-        "cpp_optimized"
+       "cpp_optimized",
+       "opencl_nvidia",
+       "opencl_amd"
     ]
 
     results = []
 
-    print("\nNEURAL NETWORK INFERENCE BENCHMARK\n")
+    print("\nMULTI-BACKEND INFERENCE BENCHMARK\n")
 
     print(
         f"{'Batch':<10}"
@@ -119,8 +121,8 @@ def benchmark():
     results_dir.mkdir(exist_ok=True)
 
     output_file = (
-        results_dir / "inference_benchmark.csv"
-    )
+    results_dir / "multi_backend_inference_benchmark.csv"
+)
 
     with open(
         output_file, "w", newline=""
